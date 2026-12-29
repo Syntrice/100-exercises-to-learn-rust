@@ -2,6 +2,28 @@
 //  unless a certain operation has been performed on it.
 //  You can see the expected API in the tests below.
 
+struct DropBomb {
+    is_live: bool,
+}
+
+impl DropBomb {
+    fn new() -> Self {
+        DropBomb { is_live: true }
+    }
+
+    fn defuse(&mut self) {
+        self.is_live = false;
+    }
+}
+
+impl Drop for DropBomb {
+    fn drop(&mut self) {
+        if self.is_live {
+            panic!("Oh no! A live bomb was dropped!")
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
